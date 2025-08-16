@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4-Click Surprise</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #a68b6b; /* Dark beige background */
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+  }
+
+  h1 {
+    color: #3e2f1c; /* Darker shade for title */
+    margin-bottom: 20px;
+    font-size: 2rem;
+  }
+
+  #clickBox {
+    background: #e8d8b0; /* Light beige button */
+    color: #3e2f1c; /* Dark text on button */
+    padding: 30px 50px;
+    font-size: 1.5rem;
+    border-radius: 15px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s;
+    user-select: none;
+  }
+
+  #clickBox:hover {
+    transform: scale(1.05);
+  }
+
+  .bounce {
+    animation: bounce 0.3s;
+  }
+
+  @keyframes bounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  #surpriseVideo {
+    margin-top: 20px;
+    display: none;
+    width: 400px;
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: all 0.5s ease;
+  }
+
+  #surpriseVideo.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<h1>Click</h1>
+<div id="clickBox">Click on me!</div>
+
+<video id="surpriseVideo" width="400" controls loop>
+  <source src="vipi.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+
+<script>
+  const clickBox = document.getElementById('clickBox');
+  const surpriseVideo = document.getElementById('surpriseVideo');
+  let clickCount = 0;
+
+  clickBox.addEventListener('click', () => {
+    clickCount++;
+    clickBox.classList.add('bounce');
+    setTimeout(() => clickBox.classList.remove('bounce'), 300);
+
+    if(clickCount === 1) {
+      clickBox.textContent = "Are you sure about that?";
+    } else if(clickCount === 2) {
+      clickBox.textContent = "You're closer to the surprise!";
+    } else if(clickCount === 3) {
+      clickBox.textContent = "Good boi!";
+    } else if(clickCount === 4) {
+      clickBox.style.display = 'none';
+      surpriseVideo.classList.add('show');
+      surpriseVideo.play();
+    }
+  });
+</script>
+
+</body>
+</html>
